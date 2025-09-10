@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-petrona: #00D2BE;
+  --color-silver: #C0C0C0;
+  --color-carbon: #0A0A0A;
+}
+
+/* Glassmorphism */
+.glass {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animated Hero Background */
+.animated-bg {
+  background: radial-gradient(circle at 10% 20%, var(--color-petrona) 5%, transparent 20%),
+              radial-gradient(circle at 80% 80%, var(--color-silver) 5%, transparent 20%),
+              var(--color-carbon);
+  background-size: 200% 200%;
+  animation: slow-move 20s ease infinite;
+}
+@keyframes slow-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Text Colors */
+.text-petrona { color: var(--color-petrona); }
+.bg-petrona { background-color: var(--color-petrona); }
+.bg-carbon { background-color: var(--color-carbon); color: white; }
+
+html {
+  scroll-behavior: smooth;
+}
